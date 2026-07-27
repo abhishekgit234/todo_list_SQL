@@ -1,0 +1,127 @@
+const todomodel = require("../models/todo.model");
+
+async function getAllTodos(req, res) {
+    try {
+        const todos = await todomodel.getAllTodos();
+        res.status(200).json({
+            success: true,
+            count: todos.length,
+            data: todos
+
+        });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            success: false,
+            message: "failed to fetch todos"
+        });
+    }
+
+}
+async function createTodo(req, res) {
+    try {
+        const { title } = req.body;
+        // if (!title || title.trim() === "") {
+        //     return res.status(400).json({
+        //         success: false,
+        //         message: "title is required"
+        //     });
+        // }   //instead of this we hAVE created validation middleware which checks our request and process 
+        const result = await todomodel.createTodo(title);
+        return res.status(201).json({
+            success: true,
+            message: "todo created successfully",
+            id: result.insertId
+        });
+
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({
+            success: false,
+            message: "failed to create todo"
+        });
+    }
+}
+async function getTodoById(req, res) {
+    try {
+        const { id } = req.params;
+        const todo = await todomodel.getTodoById(id);
+        if (!todo) {
+            return res.status(404).json({
+                success: false,
+                message: "Todo not found"
+            });
+        }
+        return res.status(200).json({
+            success: true,
+            data: todo
+        });
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: "failed to fetch todo"
+        });
+    }
+}
+async function updateTodo(req, res) {
+    try {
+        const { id } = req.params;
+        const { title, completed } = req.body;
+        if (!title || title.trim() === "") {
+            return res.status(404).json({
+                success: false,
+                message: "title is required"
+            })
+        }
+        const result = await todomodel.updateTodo(id, title, completed);
+        if (result.affectedRows === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "todo not found"
+            })
+        }
+        return res.status(200).json({
+            success: true,
+            message: "updated todo successfully",
+            data: result
+
+        })
+
+    } catch (error) {
+        console.error(error)
+        return res.status(500).json({
+            success: false,
+            message: "failed to update"
+        })
+
+    }
+}
+async function deleteTodo(req, res) {
+    try {
+        const { id } = req.params;
+        const result = await todomodel.deleteTodo(id);
+        if (result.affectedRows === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "not found todo"
+            });
+        }
+        return res.status(200).json({
+            success: true,
+            message: "deleted todos successfully"
+        })
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({
+            success: false,
+            message: "error cause"
+        })
+    }
+}
+module.exports = {
+    getAllTodos,
+    createTodo,
+    getTodoById,
+    updateTodo,
+    deleteTodo
+};
