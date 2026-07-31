@@ -35,8 +35,9 @@ function TodoForm({ fetchTodos, editingTodo, clearEditing }) {
         await updateTodo(
           editingTodo.id,
           {
-            title,
-            completed: editingTodo.completed
+            title: title,
+            completed: editingTodo.completed,
+            is_pinned: editingTodo.is_pinned
           }
         );
         clearEditing();

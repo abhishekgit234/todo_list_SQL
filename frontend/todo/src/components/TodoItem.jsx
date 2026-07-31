@@ -1,4 +1,4 @@
-function TodoItem({ todo, handleDelete, handleEdit, handleToggleCompleted }) {
+function TodoItem({ todo, handleDelete, handleEdit, handleToggleCompleted, handlePinTodo }) {
 
     return (
 
@@ -19,6 +19,15 @@ function TodoItem({ todo, handleDelete, handleEdit, handleToggleCompleted }) {
             </div>
 
             <div className="flex gap-2">
+                <button
+                    className="bg-blue-400 text-white px-3 py-2 rounded-lg hover:bg-blue-600"
+                    onClick={() => {
+
+                        handlePinTodo(todo)
+                    }}
+                >
+                    {todo.is_pinned ? "📌" : "📍"}
+                </button>
 
                 <button
                     className="bg-yellow-500 text-white px-3 py-2 rounded-lg"
