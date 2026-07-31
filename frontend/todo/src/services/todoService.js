@@ -17,3 +17,6 @@ export const updateTodo = (id, todo) => {
 export const deleteTodo = (id) => {
     return api.delete(`/todos/${id}`)
 }
+export const deleteAllTodo = () => {
+    return api.delete("/todos");
+}

@@ -15,6 +15,7 @@ router.get("/:id", todoController.getTodoById);
 router.post("/", validate(createTodoSchema), todoController.createTodo);
 router.put("/:id", todoController.updateTodo);
 router.delete("/:id", todoController.deleteTodo);
+router.delete("/", todoController.deleteAllTodos);
 
 
 module.exports = router;
