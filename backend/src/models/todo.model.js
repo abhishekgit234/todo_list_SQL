@@ -4,8 +4,10 @@ async function getAllTodos() {
     id,
     title,
     completed,
+    is_pinned,
     created_at,
     updated_at
+
     FROM todos
     ORDER BY created_at DESC`
         ;
@@ -31,16 +33,17 @@ async function getTodoById(id) {
     const [rows] = await pool.query(query, [id]);
     return rows[0];
 }
-async function updateTodo(id, title, completed) {
+async function updateTodo(id, title, completed, is_pinned) {
     const query = `
         UPDATE todos
         SET 
         title=?,
         completed=?,
+        is_pinned=?,
         updated_at=CURRENT_TIMESTAMP
         WHERE id=?;
     `;
-    const [result] = await pool.query(query, [title, completed, id]);
+    const [result] = await pool.query(query, [title, completed, is_pinned, id]);
     return result;
 }
 async function deleteTodo(id) {
@@ -51,10 +54,19 @@ async function deleteTodo(id) {
     const [result] = await pool.query(query, [id]);
     return result;
 }
+async function deleteAllTodos() {
+    const query = `
+    DELETE FROM todos
+    
+    `
+    const [result] = await pool.query(query);
+    return result;
+}
 module.exports = {
     getAllTodos,
     createTodo,
     getTodoById,
     updateTodo,
-    deleteTodo
+    deleteTodo,
+    deleteAllTodos
 };

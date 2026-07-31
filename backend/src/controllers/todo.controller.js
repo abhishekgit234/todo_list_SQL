@@ -1,3 +1,4 @@
+const { success } = require("zod");
 const todomodel = require("../models/todo.model");
 
 async function getAllTodos(req, res) {
@@ -66,14 +67,14 @@ async function getTodoById(req, res) {
 async function updateTodo(req, res) {
     try {
         const { id } = req.params;
-        const { title, completed } = req.body;
+        const { title, completed, is_pinned } = req.body;
         if (!title || title.trim() === "") {
             return res.status(404).json({
                 success: false,
                 message: "title is required"
             })
         }
-        const result = await todomodel.updateTodo(id, title, completed);
+        const result = await todomodel.updateTodo(id, title, completed, is_pinned);
         if (result.affectedRows === 0) {
             return res.status(404).json({
                 success: false,
@@ -118,10 +119,35 @@ async function deleteTodo(req, res) {
         })
     }
 }
+async function deleteAllTodos(req, res) {
+    try {
+        const result = await todomodel.deleteAllTodos();
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "todo are not there"
+            });
+
+        }
+        return res.status(200).json({
+            success: true,
+            message: "all todos are deleted successfully"
+        })
+
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({
+            success: false,
+            message: "failed to delete"
+        })
+    }
+}
 module.exports = {
     getAllTodos,
     createTodo,
     getTodoById,
     updateTodo,
-    deleteTodo
+    deleteTodo,
+    deleteAllTodos
 };
