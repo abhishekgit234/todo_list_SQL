@@ -3,6 +3,7 @@ const router = express.Router();
 const todoController = require("../controllers/todo.controller")
 const validate = require("../middlewares/validate.middleware");
 const { createTodoSchema } = require("../validations/todo.validation")
+const { authentication } = require("../middlewares/auth.middleware")
 
 
 // router.get("/", async (req, res) => {
@@ -10,12 +11,12 @@ const { createTodoSchema } = require("../validations/todo.validation")
 //         msg: "fetching all todos"
 //     })
 // })
-router.get("/", todoController.getAllTodos);
-router.get("/:id", todoController.getTodoById);
-router.post("/", validate(createTodoSchema), todoController.createTodo);
-router.put("/:id", todoController.updateTodo);
-router.delete("/:id", todoController.deleteTodo);
-router.delete("/", todoController.deleteAllTodos);
+router.get("/", authentication, todoController.getAllTodos);
+router.get("/:id", authentication, todoController.getTodoById);
+router.post("/", authentication, validate(createTodoSchema), todoController.createTodo);
+router.put("/:id", authentication, todoController.updateTodo);
+router.delete("/:id", authentication, todoController.deleteTodo);
+router.delete("/", authentication, todoController.deleteAllTodos);
 
 
 module.exports = router;

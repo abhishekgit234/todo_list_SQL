@@ -2,12 +2,14 @@ import TodoForm from "../components/TodoForm";
 import TodoList from "../components/TodoList";
 import SearchBar from "../components/SearchBar";
 import TodoStats from "../components/TodoStats";
+import Navbar from "../components/Navbar";
 import { useState } from "react";
 import { useEffect } from "react";
 import { getTodos } from "../services/todoService";
 import { deleteTodo } from "../services/todoService";
 import { updateTodo } from "../services/todoService";
 import { deleteAllTodo } from "../services/todoService";
+
 
 
 function Home() {
@@ -115,6 +117,8 @@ function Home() {
 
     )
 
+
+
     //creating variable for stastics
 
 
@@ -122,11 +126,13 @@ function Home() {
 
     return (
         <div className="min-h-screen bg-slate-100">
+            <Navbar />
             <div className="max-w-3xl mx-auto">
                 <h1 className="text-4xl font-bold text-center pt-10 text-blue-500">
                     Todo App
                 </h1>
                 <button className="bg-black text-white p-2 rounded-xl w-fit m-4 hover:bg-gray-700" onClick={() => handleDeleteAll()}>delete all</button>
+
                 <SearchBar search={search} setSearch={setSearch} />
 
                 <TodoForm fetchTodos={fetchTodos} editingTodo={editingTodo} clearEditing={clearEditing} />
