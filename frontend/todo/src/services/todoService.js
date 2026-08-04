@@ -1,7 +1,4 @@
-import axios from "axios";
-const api = axios.create({
-    baseURL: "http://localhost:5000/api"
-});
+import api from "./api";
 
 export const getTodos = () => {
     return api.get("/todos");

@@ -3,7 +3,8 @@ const todomodel = require("../models/todo.model");
 
 async function getAllTodos(req, res) {
     try {
-        const todos = await todomodel.getAllTodos();
+        const userId = req.user.id;
+        const todos = await todomodel.getAllTodos(userId);
         res.status(200).json({
             success: true,
             count: todos.length,
@@ -21,6 +22,7 @@ async function getAllTodos(req, res) {
 }
 async function createTodo(req, res) {
     try {
+        const userId = req.user.id;
         const { title } = req.body;
         // if (!title || title.trim() === "") {
         //     return res.status(400).json({
@@ -28,7 +30,7 @@ async function createTodo(req, res) {
         //         message: "title is required"
         //     });
         // }   //instead of this we hAVE created validation middleware which checks our request and process 
-        const result = await todomodel.createTodo(title);
+        const result = await todomodel.createTodo(title, userId);
         return res.status(201).json({
             success: true,
             message: "todo created successfully",
@@ -45,8 +47,9 @@ async function createTodo(req, res) {
 }
 async function getTodoById(req, res) {
     try {
+        const userId = req.user.id;
         const { id } = req.params;
-        const todo = await todomodel.getTodoById(id);
+        const todo = await todomodel.getTodoById(id, userId);
         if (!todo) {
             return res.status(404).json({
                 success: false,
@@ -66,6 +69,7 @@ async function getTodoById(req, res) {
 }
 async function updateTodo(req, res) {
     try {
+        const userId = req.user.id;
         const { id } = req.params;
         const { title, completed, is_pinned } = req.body;
         if (!title || title.trim() === "") {
@@ -74,7 +78,7 @@ async function updateTodo(req, res) {
                 message: "title is required"
             })
         }
-        const result = await todomodel.updateTodo(id, title, completed, is_pinned);
+        const result = await todomodel.updateTodo(id, title, completed, is_pinned, userId);
         if (result.affectedRows === 0) {
             return res.status(404).json({
                 success: false,
@@ -99,8 +103,9 @@ async function updateTodo(req, res) {
 }
 async function deleteTodo(req, res) {
     try {
+        const userId = req.user.id;
         const { id } = req.params;
-        const result = await todomodel.deleteTodo(id);
+        const result = await todomodel.deleteTodo(id, userId);
         if (result.affectedRows === 0) {
             return res.status(404).json({
                 success: false,
@@ -121,7 +126,8 @@ async function deleteTodo(req, res) {
 }
 async function deleteAllTodos(req, res) {
     try {
-        const result = await todomodel.deleteAllTodos();
+        const userId = req.user.id;
+        const result = await todomodel.deleteAllTodos(userId);
 
         if (result.affectedRows === 0) {
             return res.status(404).json({
@@ -132,7 +138,9 @@ async function deleteAllTodos(req, res) {
         }
         return res.status(200).json({
             success: true,
-            message: "all todos are deleted successfully"
+            message: "all todos are deleted successfully",
+
+            data: result.data
         })
 
     } catch (error) {
